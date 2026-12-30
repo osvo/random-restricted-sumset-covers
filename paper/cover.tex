@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,fancyhdr}
+\definecolor{ink}{HTML}{163451}
+\definecolor{teal}{HTML}{00655D}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Covering random sets by restricted sumsets},
+ pdfauthor={Juan Camilo Osorio-Oviedo},pdfsubject={Additive combinatorics and random graphs}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Covering random sets by restricted sumsets}}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pal}{\mathcal C}
+\newcommand{\rng}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\whp}{with high probability}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\textsc{Research note \enspace / \enspace Additive combinatorics}}\par
+\vspace{8pt}
+{\LARGE\bfseries\color{ink} Covering random sets by restricted sumsets\par}
+\vspace{10pt}
+{\large Juan Camilo Osorio-Oviedo\par}
+\vspace{3pt}
+{\small 30 December 2026 \quad$\cdot$\quad AI assistance disclosed at the end\par}
+\end{center}
+
+\begin{abstract}
+For a finite abelian group of order \(N\), a uniformly random set of attainable sums of two distinct elements is, with high probability, a union of \(\Theta(N/\log^2 N)\) restricted sumsets. This answers the question of Alon and Zamir about removing both \(\log\log N\) factors, with a necessary qualification at zero in groups of exponent two. The proof works for random selections from locally bounded edge colourings of a complete graph whose colour classes have size at least a fixed fraction of the average. We bound the number of colours in any one available clique by retaining the possible extensions of a small vertex set. For the covering bound, dependent random choice puts all the edges between two cliques in the uncovered part. Only the edges inside the two cliques may have colours already used.
+\end{abstract}
+
+\sect{The question and the answer}
+
+Let \(G\) be a finite abelian group of order \(N\ge2\), and write
+\[
+ D(A)=\{a+b:a,b\in A,\ a\ne b\},\qquad \Omega=D(G).
+\]
+Let \(\tau_G(S)\) be the minimum number of sets \(D(A)\) whose union is exactly \(S\), with value zero for the empty set and infinity if no representation exists. Each element of \(\Omega\) is covered on its own by a two-element set. All logarithms without a base are to base two. An event holds \whp{} if its probability tends to one as \(N\) tends to infinity.
+
+Alon and Zamir \cite[Sections 7--8, Theorem 26 in the preprint]{AZ} ask whether the factors \(\log\log N\) in their lower and upper bounds can both be removed for every finite abelian group. Section 7 explicitly restricts sums to distinct summands. Their theorem samples from the whole group. Under the distinct-summand convention some outcomes can be impossible to represent. We give the literal answer and the sharp order on the representable outcomes.
+
+\begin{theorem}\label{thm:group}
+There are absolute constants \(c,C>0\) such that, uniformly over finite abelian groups of order \(N\), a uniform random subset \(R\) of \(\Omega\) satisfies
+\[
+ \Prob\left(c\,\frac{N}{\log^2 N}\le \tau_G(R)
+                      \le C\,\frac{N}{\log^2 N}\right)=1-o(1).
+\]
+For a uniform random subset \(S\) of the whole group the same bounds hold for \(S\cap\Omega\). If \(2G\ne\{0\}\) then \(\Omega=G\). If \(2G=\{0\}\), then \(\Omega=G\setminus\{0\}\), and the probability that \(\tau_G(S)\) is finite is exactly \(1/2\).
+\end{theorem}
+
+Indeed, \(0+x=x\) realizes each nonzero \(x\), and \(a+(-a)=0\) is allowed exactly when \(2a\ne0\) for some \(a\). Consequently the unqualified upper bound for a random subset of the whole group fails along the binary cubes, already before removing the extra factor. Equivalently one can sample from the whole group conditional on representability. In a binary cube the ordinary sumset of a nonempty set is \(D(A)\cup\{0\}\). Thus the same order also holds for ordinary sumsets there, conditional on the random set containing zero. The exceptional set \(\{0\}\) alone needs one ordinary sumset.
+
+\subsection*{A colouring theorem}
+
+Colour the edges of \(K_N\) and let \(\pal\) consist of its \(M\) colours, all used. Write \(P(A)\) for the set of colours on edges with both endpoints in \(A\). Choose \(R\subseteq\pal\) by retaining each colour independently with fixed probability \(p\in(0,1)\). Call a set \(A\) \emph{available} if \(P(A)\subseteq R\). We seek the minimum \(\tau(R)\) of the number of palettes \(P(A)\) with union \(R\). We allow overlaps. The colouring is \emph{locally \(\Delta\)-bounded} if at each vertex at most \(\Delta\) incident edges have any one colour. A proper colouring corresponds to \(\Delta=1\).
+
+\begin{theorem}\label{thm:colour}
+Fix \(p\in(0,1)\), an integer \(\Delta\ge1\), and \(\alpha>0\). For every locally \(\Delta\)-bounded colouring of \(K_N\) in which every colour occurs on at least \(\alpha N^2/M\) edges, \whp{}
+\[
+                 \tau(R)=\Theta_{p,\Delta,\alpha}(M/\log^2 N).
+\]
+The failure probability is uniform in the colouring. The lower bound requires no minimum on the colour class sizes.
+\end{theorem}
+
+To obtain \cref{thm:group}, colour \(xy\) by \(x+y\). This is a proper colouring with \(M\in\{N-1,N\}\). For a colour \(z\), its edge count is
+\[
+               \frac12\bigl(N-|\{x:2x=z\}|\bigr).
+\]
+A nonempty fibre of doubling is a coset of its kernel. If doubling is nonzero the kernel has size at most \(N/2\). If doubling is zero, each used colour has \(N/2\) edges. Hence every used colour has at least \(N/4\) edges, and we may take \(\alpha=1/8\). This verifies the hypothesis even when the multiplicities are far from equal. For example, in \(\mathbb Z/4\mathbb Z\times(\mathbb Z/2\mathbb Z)^d\) the two colours in the image of doubling occur \(N/4\) times each.
+
+At the other extreme, giving every edge its own colour recovers the order of the random graph clique cover theorem of Frieze and Reed \cite{FR}. The same argument applies to any finite group with the unordered inverse pair \(\{x^{-1}y,y^{-1}x\}\) as colour. Each such colour has \(N/2\) or \(N\) edges and local multiplicity at most two.
+
+The proof of \cref{thm:colour} below is self-contained. \Cref{sec:sharp} uses a clique-number theorem to give more precise estimates in the proper case.
+
+\sect{How much can one clique cover?}\label{sec:one}
+
+A bound on the number of vertices of an available clique can lose information. In binary groups a large subspace has very few distinct sums relative to the number of its pairs. We count the possible extensions of a small set before testing how many colours an extension uses. The greedy selection in this argument is related to \cite[Lemma 11]{AZ} and \cite[Lemma 27]{CNR}.
+
+\begin{lemma}\label[lemma]{lem:small}
+For fixed \(p,\Delta\), in any locally \(\Delta\)-bounded colouring, \whp{} every available \(A\) has \(|P(A)|=O_{p,\Delta}(\log^2 N)\).
+\end{lemma}
+\begin{proof}
+Set \(L=\log N\), \(b=\log(1/p)\) and \(K=\lceil 8\Delta L/b\rceil+2\). For each \(A\), start with \(B=\varnothing\) and add any \(x\in A\setminus B\) for which at least \(|B|/(2\Delta)\) new colours occur from \(x\) to \(B\). When \(|B|=k\), the set has accumulated at least \(k(k-1)/(4\Delta)\) colours. The probability that any available \(A\) can reach \(k=K\) is at most
+\[
+                 N^K p^{K(K-1)/(4\Delta)}\le 2^{-KL}.
+\]
+Indeed, reaching \(K\) exhibits an available \(K\)-set with at least that many colours.
+
+For a nonempty terminal \(B\), form \(T(B)\) from all vertices outside \(B\) having more than \(|B|/2\) edges into \(B\) coloured from \(P(B)\). Every vertex of \(A\setminus B\) belongs to \(T(B)\), since fewer than \(|B|/(2\Delta)\) new colours account for fewer than \(|B|/2\) edges. Counting old-colour incidences at the vertices of \(B\) gives
+\[
+       |T(B)|\,|B|/2\le \Delta |B|\,|P(B)|,\qquad
+       |T(B)|\le 2\Delta |P(B)|\le\Delta |B|^2.
+\]
+This is a bound on a set determined by \(B\) and the original colouring, before \(R\) is exposed. Thus the deterministic list of possible \(A\)'s having such a certificate of size below \(K\), including the empty set, has length at most
+\[
+                  1+\sum_{k=1}^{K-1}N^k2^{\Delta k^2}
+                        \le 2^{C_0L^2}
+\]
+for a constant \(C_0=C_0(p,\Delta)\) and all large \(N\). The probability that this list contains an available set with more than \((C_0+1)L^2/b\) colours is at most \(2^{-L^2}\), by a second union bound. These two estimates prove the lemma.
+\end{proof}
+
+At a single vertex there are at least \((N-1)/\Delta\) different colours. Therefore \(M\to\infty\) and \(|R|\ge pM/2\) \whp{} by Chebyshev's inequality. Dividing by the bound in \cref{lem:small} proves the lower bound of \cref{thm:colour}.
+
+\sect{Covering the colours that remain}\label{sec:cover}
+
+Write \(H\) for the graph of edges coloured from \(R\). We first establish a single event that will work throughout the covering process.
+
+\begin{lemma}\label[lemma]{lem:mix}
+With probability at least \(1-3\Delta N^{-1/5}\), every vertex set \(W\) with \(|W|\ge N^{5/6}\) contains a vertex of degree at least \(p|W|/2\) in \(H[W]\), for all sufficiently large \(N\) depending on \(p\).
+\end{lemma}
+\begin{proof}
+Use the symmetric matrix \(Z\) with zero diagonal and \(Z_{xy}=\mathbf 1_{\{xy\in H\}}-p\) off the diagonal. In the expansion of \(\E\tr Z^4\) a closed walk \(x,y,z,w,x\) contributes zero if the colour of \(xy\) appears only once, by independence and centring. Ignore walks using a loop. For a repetition on \(yz\), there are at most \(N^2\Delta N\) choices, by choosing \(x,y\), then \(z\), then \(w\). A repetition on \(zw\) gives at most \(N^3\Delta\) choices by choosing \(x,y,z\) first. The same bound holds for a repetition on \(wx\). Each term has absolute value at most one, so
+\[
+                 \E\tr Z^4\le 3\Delta N^3.
+\]
+As \(\|Z\|_{\rm op}^4\le\tr Z^4\), Markov's inequality gives \(\|Z\|_{\rm op}\le N^{4/5}\) with the stated probability. Apply the quadratic form to the indicator of \(W\). Its average degree in \(H[W]\) is at least \(p(|W|-1)-N^{4/5}\), which is at least \(p|W|/2\) for large \(N\).
+\end{proof}
+
+The uncovered colours need not themselves support a large clique. For instance, sums in the nontrivial coset of an index-two subgroup give a bipartite graph. We use the uncovered colours only between two vertex sets. Inside each set every colour of \(R\) is still available.
+
+\begin{lemma}\label[lemma]{lem:step}
+Suppose \(H\) has the property of \cref{lem:mix}. For any nonempty \(U\subseteq R\) let \(J\) consist of the edges whose colours lie in \(U\), and set \(d=2e(J)/N^2\). Write
+\[
+ L=\log N,\qquad c_p=\frac{1}{1024\log(4/p)},\qquad
+ h=\lfloor c_p L\rfloor,\qquad
+ s=\left\lfloor\frac{c_p L}{1+\log(1/d)}\right\rfloor .
+\]
+For all large \(N\), if \(s\ge1\), there is an available set \(A\) with
+\[
+                         |P(A)\cap U|\ge sh/\Delta.
+\]
+\end{lemma}
+\begin{proof}
+We give the dependent random choice argument explicitly, following the principle of Fox and Sudakov \cite[Lemma 2.1]{FS}. Select \(t=16s\) vertices independently and uniformly, with replacement, and let \(X\) be their common neighbourhood in \(J\). Convexity gives
+\[
+       \E|X|=\sum_v(\deg_J(v)/N)^t\ge N d^t\ge N^{63/64}.
+\]
+The final inequality follows from \(16s\log(1/d)\le L/64\). Call an \(s\)-set bad if it has fewer than \(N^{7/8}\) common neighbours in \(J\). The expected number of bad \(s\)-sets inside \(X\) is at most \(N^s(N^{-1/8})^{16s}=N^{-s}\). Choose an outcome maximizing the size of \(X\) minus this count. Deleting at most one vertex per bad set leaves \(X_0\) of size at least \(N^{63/64}-N^{-s}\ge N^{7/8}\) in which every \(s\)-set has at least \(N^{7/8}\) common neighbours in \(J\).
+
+Pick an \(s\)-clique \(B\) in \(H[X_0]\) greedily, keeping the neighbours in \(H\) of each new vertex within the current pool. By \cref{lem:mix} the pool retains at least a \(p/2\) fraction at every step. Let \(Y\) be the common neighbourhood of \(B\) in \(J\). It is disjoint from \(B\), and \(|Y|\ge N^{7/8}\).
+
+Next pick an \(h\)-clique \(C\) in \(H[Y]\). After choosing \(y\), retain its neighbours in the current pool and delete any candidate \(z\) for which an edge from \(z\) to \(B\) has a colour just used between \(y\) and \(B\). There are at most \(\Delta s^2\) such candidates, since there are \(s\) endpoints in \(B\) and at most \(s\) newly used colours. Each step retains at least a \(p/4\) fraction. Indeed, in either construction even this smaller fraction leaves at least
+\[
+                  N^{7/8}(p/4)^h \ \ge\ N^{7/8-1/1024}> N^{5/6}
+\]
+throughout, and \(\Delta s^2\le (p/4)N^{5/6}\) for large \(N\). This also justifies each application of \cref{lem:mix} by induction.
+
+All edges from \(B\) to \(C\) lie in \(J\). Each \(y\in C\) supplies at least \(s/\Delta\) distinct colours on those edges, disjoint from the contributions of the other vertices of \(C\). Thus \(A=B\cup C\) has the required property.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:colour}]
+On the event in \cref{lem:mix}, start with \(U=R\). Whenever \(|U|\ge M/L^2\), take \(A\) from \cref{lem:step} and replace \(U\) by \(U\setminus P(A)\). For an integer \(j\ge0\) with
+\[
+                  2^{-j-1}M<|U|\le 2^{-j}M
+\]
+the class size hypothesis gives \(d\ge 2\alpha |U|/M>\alpha 2^{-j}\). Only \(j\le 2\log L\) occur during these steps, so \(s\ge1\) for all large \(N\). Set \(a=1+\log(1/\alpha)\). Necessarily \(\alpha<1/2\) by summing the class size hypothesis. Since \(1+\log(1/d)\le a(j+1)\), both quantities being rounded down tend to infinity uniformly in this range of \(j\). Each floor retains at least half its argument, so the gain is at least \(c L^2/(j+1)\) with \(c=c_p^2/(4\Delta a)\). In this interval the total number of colours removed is at most \(2^{-j}M\), including the last step that leaves the interval. The number of sets used before termination is at most
+\[
+               \frac{M}{c L^2}\sum_{j\ge0}(j+1)2^{-j}
+                 =\frac{4M}{c L^2}.
+\]
+Cover each remaining colour by the two endpoints of one edge of that colour. The cost is less than \(M/L^2\). Every palette used is a subset of \(R\). The same event in \cref{lem:mix} works for every choice during the iteration, so there is no independence assumption on the evolving remainder.
+\end{proof}
+
+\begin{remark}\label{rem:imbalance}
+Some control on the distribution of class sizes is necessary for a general bound of this order. Give all edges at one vertex \(v\) distinct private colours, and properly colour the remaining complete graph with at most \(N-1\) further colours by labelling its vertices modulo \(N-1\) and adding labels. Here \(M=\Theta(N)\). With high probability \(\Theta(N)\) private colours are selected. By \cite[Theorem 1.3]{CFPY}, every available clique has \(O_p(\log N\log\log N)\) vertices \whp{}. A clique supplies at most that many private colours, so \(\tau(R)=\Omega_p(N/(\log N\log\log N))\), which exceeds the order in \cref{thm:colour}.
+\end{remark}
+
+\sect{A sharper count for proper colourings}\label{sec:sharp}
+
+Here the local bound is one and there is no restriction on colour class sizes. Let \(q=1/p\), \(\ell=\log_q N\), and let \(H_2(p)=-p\log p-(1-p)\log(1-p)\). This section uses \cite[Theorem 1.3]{CFPY}. We give the rainbow clique calculation as well, to specify exactly which part of the second moment argument in \cite[Section 7]{AZ} is needed.
+
+\begin{proposition}\label{prop:sharp}
+For fixed \(p\in(0,1)\) and any proper colouring of \(K_N\), \whp{}
+\[
+  \max_{A:\ P(A)\subseteq R}|P(A)|=(2+o(1))\ell^2,
+  \qquad
+  \tau(R)\ge
+    \left(\frac{H_2(p)\log q}{2}-o(1)\right)\frac{M}{\log^2 N}.
+\]
+In particular the lower bound for \(p=1/2\) has coefficient \(1/2-o(1)\). We do not determine the optimal cover coefficient.
+\end{proposition}
+\begin{proof}
+A clique is rainbow if all its edges have distinct colours. With probability tending to one there is no available rainbow set of size \(r=\lceil2\ell+3\rceil\), since \(N^r p^{\binom r2}\le q^{-r}\). Also, by \cite[Theorem 1.3]{CFPY} with local bound one and the fixed retention probability \(p\), every available \(A\) has at most \(u=\lceil C_p\log N\log\log N\rceil\) vertices \whp{}.
+
+On these two events pick a maximal rainbow \(B\) within an available \(A\). A vertex \(x\in A\setminus B\) must use an old colour on some edge to \(B\), since the edges from \(x\) to \(B\) have pairwise distinct colours. There are at most \(|B|\binom{|B|}{2}\) possibilities for \(x\) given \(B\), by properness. Form \(\cF\) by taking each rainbow \(B\) of size below \(r\) and adjoining any subset of these possible extensions subject to a total size of at most \(u\). This deterministic family contains all available sets on the two events and has size at most
+\[
+          \sum_{j<r}N^j(1+r^3)^u\le q^{(2+o(1))\ell^2}.
+\]
+The factor for extensions has logarithm \(O_p(\log N(\log\log N)^2)=o(\ell^2)\). A union bound over this family excludes palettes larger than \((2+\varepsilon)\ell^2\) for each fixed \(\varepsilon>0\).
+
+For the cover estimate, with probability tending to one we have \(\big||R|-pM\big|\le M^{2/3}\). Each particular outcome in this range has probability at most \(2^{-M H_2(p)+O_p(M^{2/3})}\). The number of unions of at most \(k\) palettes from \(\cF\) is at most \((1+|\cF|)^k\). Its base-two logarithm is at most \(k(2+o(1))\log^2 N/\log q\). For \(k\le (H_2(p)\log q/2-\varepsilon)M/\log^2 N\), with fixed \(0<\varepsilon<H_2(p)\log q/2\), the total probability of such typical unions is exponentially small in \(M\). This count uses a family fixed before sampling.
+
+It remains to attain the palette size. Fix \(0<\varepsilon<1\) and let \(k=\lfloor(2-\varepsilon)\ell\rfloor\). Among all ordered \(k\)-tuples of vertices, a \(1-o(1)\) fraction have distinct entries and are rainbow. Indeed, a repeated entry costs \(O(k^2/N)\) in proportion, and a colour repetition on disjoint edges costs \(O(k^4/N)\) since three entries determine the fourth up to at most one choice. Let \(X\) count the available tuples of this kind, so
+\(\E X=(1-o(1))N^k p^{\binom{k}{2}}\).
+
+Fix the first rainbow tuple and, on the positions of a second rainbow tuple, mark the edges whose colours occur in the first. If a spanning forest of the marked graph has \(j\) edges, there are at most \(\binom{j+1}{2}\) marked edges, by summing \(\binom{a+1}2\) over component ranks \(a\) with sum \(j\). At most \(k^{4j}N^{k-j}\) second tuples have this rank. To see this, specify the forest and its colours in at most \(k^{4j}\) ways and a root vertex for each component in at most \(N^{k-j}\) ways, rooting each component at its least position. Properness forces all remaining entries. Rank zero gives independent indicators. Bounding the other covariances by joint probabilities, we get
+\[
+ \frac{\operatorname{Var}X}{(\E X)^2}
+  \le (1+o(1))\sum_{j=1}^{k-1} k^{4j}N^{-j}q^{j(j+1)/2}
+  \le (1+o(1))\sum_{j=1}^{k-1}(k^4 N^{-\varepsilon/2})^j=o(1).
+\]
+This includes coincident tuples. Chebyshev's inequality now gives an available rainbow \(k\)-set \whp{}. The bounds for each fixed \(\varepsilon>0\) give the asserted \(o(1)\) estimates by letting \(\varepsilon\) decrease to zero sufficiently slowly.
+\end{proof}
+
+\clearpage
+\section*{\color{ink}Formal companion and scope}
+
+The accompanying Lean 4 development proves the restricted-sumset assertion of \cref{thm:group}, including the whole-group obstruction. Here is its finite formulation. Put \(L_0=\lfloor\log N\rfloor\) and \(m=\lfloor L_0/128\rfloor\). For \(m\ge4\), the exceptional proportion for uniform \(R\subseteq\Omega\) is at most \(10\cdot 2^{-m}\) for the bounds
+\[
+       \frac{N}{134217728\,L_0^2}\ \le\ \tau_G(R)\
+           \le\ \frac{589824\,N}{L_0^2}.
+\]
+For a uniform subset \(S\) of the whole group, the failure proportion for the same bounds on \(\tau_G(S\cap\Omega)\) is at most \(5\cdot 2^{-m}\). These deliberately loose constants give \cref{thm:group} since \(\frac12\log N\le L_0\le\log N\) for \(N\ge2\).
+
+\texttt{SumCover.RightOrder} combines existence of an upper-bound cover with a lower bound on every exact cover. The family consists of finite sets, so duplicate summands can be discarded. \texttt{SumCover.uniform\_random\_sumsets} puts the accuracy parameter before the threshold and the group. The source files \texttt{SCStatement.lean}, \texttt{SCBinary.lean} and \texttt{SCMain.lean} give the definitions, the binary counterexample and the probability bounds.
+
+The formal proof works directly with integer counts. It uses signed correlations and Cauchy--Schwarz in place of the matrix norm, samples common neighbours with replacement, and deletes forbidden vertices before joining the two cliques. Its scope is the uniform group problem. The general colouring theorem, the sharper estimates in \cref{sec:sharp} and the observation on ordinary binary sumsets are written arguments. No numerical experiment is used as a proof premise.
+
+\paragraph{AI disclosure.}
+This work is credited to Juan Camilo Osorio-Oviedo. OpenAI Codex selected the question, developed the argument, wrote the text and implemented the formalization. One AI assistant explored the lower bound and formalized the fourth-moment estimate. A separate AI reviewer checked the argument against the original question and examined the main Lean statements. No human verification or peer review is claimed.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AZ}
+N. Alon and O. Zamir.
+\emph{Sumsets in the Hypercube}.
+SIAM J. Discrete Math. \textbf{39} (2025), 314--326.
+\href{https://doi.org/10.1137/24M165569X}{doi:10.1137/24M165569X}.
+See \href{https://arxiv.org/pdf/2403.16589v2}{the preprint}, Sections 5.1, 7 and 8.
+
+\bibitem{CNR}
+X. Chen, S. Nadimpalli, T. Randolph, R. A. Servedio and O. Zamir.
+\emph{Testing Sumsets Is Hard}.
+\arxiv{2401.07242}, Appendix B.
+
+\bibitem{CFPY}
+D. Conlon, J. Fox, H. T. Pham and L. Yepremyan.
+\emph{On the clique number of random Cayley graphs and related topics}.
+\arxiv{2412.21194}, Theorem 1.3.
+
+\bibitem{FS}
+J. Fox and B. Sudakov.
+\emph{Dependent random choice}.
+\arxiv{0909.3271}, Lemma 2.1.
+
+\bibitem{FR}
+A. Frieze and B. Reed.
+\emph{Covering the edges of a random graph by cliques}.
+Combinatorica \textbf{15} (1995), 489--497.
+See the authors' corrected version, \arxiv{1103.4870}.
+\end{thebibliography}
+\end{document}
